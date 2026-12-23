@@ -69,7 +69,7 @@ export function HeroSlideshow() {
   const featuredProduct = products.find((p) => p.id === current.productId);
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] pt-5 pb-10 sm:pt-8 sm:pb-16">
+    <section className="relative overflow-hidden border-b border-white/[0.08] pt-3 pb-8 sm:pt-8 sm:pb-16">
       {/* Ambient Crimson Aura matching @k_leidoo photography */}
       <div
         aria-hidden="true"
@@ -77,19 +77,19 @@ export function HeroSlideshow() {
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: Sculpted Cinzel + Instrument Serif Copy */}
-          <div className="space-y-4 sm:space-y-6 lg:col-span-6">
+          <div className="space-y-3 sm:space-y-6 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full glass-pill px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#d6d3ce] animate-fade-up">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#dc2626]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ef4444]" />
               <span>{availableCount} disponibles ahora · Stock 1/1</span>
             </div>
 
             <h1 className="animate-fade-up-delay-1 text-[#f5f2ed] text-balance">
-              <span className="block font-display text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-[0.12em] leading-[1.06]">
+              <span className="block font-display text-[26px] sm:text-5xl lg:text-[54px] font-semibold tracking-[0.12em] leading-[1.06]">
                 {current.titleTop}
               </span>
-              <span className="block font-serif italic text-[46px] sm:text-6xl lg:text-[74px] font-normal leading-[0.94] text-[#f5f2ed] -mt-1">
+              <span className="block font-serif italic text-[40px] sm:text-6xl lg:text-[74px] font-normal leading-[0.94] text-[#f5f2ed] -mt-1">
                 {current.titleItalic}
               </span>
             </h1>
@@ -98,10 +98,10 @@ export function HeroSlideshow() {
               {current.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1 animate-fade-up-delay-2">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5 sm:pt-1 animate-fade-up-delay-2">
               <a
                 href="#disponibles"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#b91c1c] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_10px_30px_-8px_rgba(220,38,38,0.65)] hover:bg-[#dc2626] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="inline-flex min-h-[42px] items-center gap-2.5 rounded-full bg-[#b91c1c] px-5 py-2.5 sm:px-6 sm:py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-[0_10px_30px_-8px_rgba(220,38,38,0.65)] hover:bg-[#dc2626] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Ver disponibles
                 <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -109,7 +109,7 @@ export function HeroSlideshow() {
 
               <a
                 href="#catalogo"
-                className="inline-flex items-center gap-2 rounded-full glass-pill px-5 py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#e5e2dc] hover:border-white/35 hover:text-white transition-colors"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full glass-pill px-5 py-2.5 sm:py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-[#e5e2dc] hover:border-white/35 hover:text-white transition-colors"
               >
                 Catálogo completo
               </a>
@@ -214,37 +214,41 @@ export function HeroSlideshow() {
             </div>
 
             {/* Mobile Slide Controls */}
-            <div className="mt-8 flex items-center justify-center gap-3 lg:hidden">
+            <div className="mt-7 flex items-center justify-center gap-3 lg:hidden">
               <button
                 type="button"
                 onClick={() =>
                   setIndex((prev) => (prev === 0 ? SLIDES.length - 1 : prev - 1))
                 }
                 aria-label="Slide anterior"
-                className="flex h-8 w-8 items-center justify-center rounded-full glass-pill text-[#d6d3ce] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full glass-pill text-[#d6d3ce] cursor-pointer"
               >
-                <ChevronLeft aria-hidden="true" className="h-3.5 w-3.5" />
+                <ChevronLeft aria-hidden="true" className="h-4 w-4" />
               </button>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 {SLIDES.map((s, idx) => (
                   <button
                     key={s.image}
                     type="button"
                     onClick={() => setIndex(idx)}
                     aria-label={`Ver slide ${idx + 1}`}
-                    className={`h-1 rounded-full transition-all cursor-pointer ${
-                      idx === index ? "w-8 bg-[#dc2626]" : "w-2.5 bg-white/25"
-                    }`}
-                  />
+                    className="flex min-h-[40px] items-center justify-center px-1.5 cursor-pointer"
+                  >
+                    <span
+                      className={`block h-1 rounded-full transition-all ${
+                        idx === index ? "w-8 bg-[#ef4444]" : "w-2.5 bg-white/30"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
               <button
                 type="button"
                 onClick={() => setIndex((prev) => (prev + 1) % SLIDES.length)}
                 aria-label="Slide siguiente"
-                className="flex h-8 w-8 items-center justify-center rounded-full glass-pill text-[#d6d3ce] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full glass-pill text-[#d6d3ce] cursor-pointer"
               >
-                <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
+                <ChevronRight aria-hidden="true" className="h-4 w-4" />
               </button>
             </div>
           </div>

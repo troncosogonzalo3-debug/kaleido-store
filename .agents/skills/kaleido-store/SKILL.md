@@ -8,8 +8,8 @@ description: Contexto de marca, dirección visual dark luxury editorial estilo Y
 ## 1. Marca y Negocio
 - **Marca:** **KALEIDO** (`@k_leidoo`), tienda independiente de vestuario alternativo, dark y gothic (nuevo y de segunda mano seleccionada) en Santiago, Chile.
 - **Inventario:** Stock único **1/1** por prenda (una sola unidad real por publicación, sin reposición).
-- **Precios y entregas:** Precios en **CLP**. Entrega presencial coordinada en Santiago y envíos a todo Chile mediante tarifa plana por zona (RM Urbano, Regiones Centro, Norte/Sur Extremo) y **Starken por pagar** (`$0` en web, paga al recibir).
-- **Copy:** Voz directa y elegante de marca independiente chilena. Nunca usar la palabra `"encuentro"`.
+- **Precios y entregas:** Precios en **CLP**. Entrega presencial gratuita en **estación de Metro a coordinar (`$0`)** en Santiago y envíos a todo Chile mediante tarifa plana por zona (RM Urbano, Regiones Centro, Norte/Sur Extremo) y **Starken por pagar** (`$0` en web, paga al recibir).
+- **Copy:** Voz directa y elegante de marca independiente chilena. **Nunca** usar la palabra `"encuentro"` ni mencionar `"Barrio Lastarria"`. En `/admin`, el botón rápido de venta se llama simplemente `"Marcar vendida"` (1 toque).
 
 ## 2. Dirección Estética: Dark Luxury Editorial (YSL / Saint Laurent × @k_leidoo)
 - **Referencia central:** Minimalismo sensual de moda de lujo oscura moderna (**YSL / Saint Laurent**) fusionado con la identidad *dark romantic / goth* de `@k_leidoo`.

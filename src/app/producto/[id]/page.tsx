@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useMemo, useRef, useState } from "react";
+import { use, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -8,6 +8,8 @@ import {
   ChevronLeft,
   ChevronRight,
   ShoppingBag,
+  X,
+  ZoomIn,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import { formatCLP } from "@/lib/format";
@@ -22,7 +24,17 @@ export default function ProductDetailPage({
   const { id } = use(params);
   const { products, addToCart, isInCart, setCartOpen } = useStore();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [zoomOpen, setZoomOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoomOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [zoomOpen]);
 
   const product = products.find((p) => p.id === id);
 
@@ -77,11 +89,11 @@ export default function ProductDetailPage({
   };
 
   return (
-    <div className="pb-28 lg:pb-20 pt-4">
-      <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+    <div className="pb-32 lg:pb-20 pt-2 lg:pt-4">
+      <div className="mx-auto max-w-6xl px-4 py-1.5 lg:py-3 sm:px-6">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#a8a29e] hover:text-[#f5f2ed] transition-colors"
+          className="inline-flex min-h-[40px] items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#a8a29e] hover:text-[#f5f2ed] transition-colors"
         >
           <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
           Volver al catálogo
@@ -89,24 +101,40 @@ export default function ProductDetailPage({
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-12">
-        {/* Left: Soft-Rounded Touch Carousel */}
+        {/* Left: Soft-Rounded Touch Carousel (height-controlled on mobile, full 3:4 on desktop) */}
         <div className="lg:col-span-6">
           <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl border border-white/12 bg-black shadow-[0_24px_60px_-24px_rgba(185,28,28,0.45)] select-none"
+            className="relative h-[45svh] max-h-[380px] sm:max-h-[420px] lg:h-auto lg:max-h-none lg:aspect-[3/4] w-full overflow-hidden rounded-3xl border border-white/12 bg-black shadow-[0_24px_60px_-24px_rgba(185,28,28,0.45)] select-none"
           >
-            <MotionPhotoStack
-              fotos={product.fotos}
-              alt={product.titulo}
-              width={720}
-              height={960}
-              activeIndex={activeIndex}
-              durationMs={1350}
-              priority
-              grayscale={isSold}
-              imgClassName={isSold ? "opacity-80" : ""}
-            />
+            <button
+              type="button"
+              onClick={() => setZoomOpen(true)}
+              aria-label={`Ampliar foto de ${product.titulo}`}
+              className="block h-full w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dc2626]"
+            >
+              <MotionPhotoStack
+                fotos={product.fotos}
+                alt={product.titulo}
+                width={720}
+                height={960}
+                activeIndex={activeIndex}
+                durationMs={1350}
+                priority
+                grayscale={isSold}
+                imgClassName={isSold ? "opacity-80" : ""}
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setZoomOpen(true)}
+              aria-label="Abrir zoom de imagen"
+              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full glass-pill text-[#f5f2ed] hover:bg-black/80 transition-colors cursor-pointer"
+            >
+              <ZoomIn aria-hidden="true" className="h-4 w-4" />
+            </button>
 
             {isSold && (
               <span className="absolute left-3.5 top-3.5 z-20 rounded-full glass-pill px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5f2ed]">
@@ -133,19 +161,23 @@ export default function ProductDetailPage({
                   <ChevronRight aria-hidden="true" className="h-5 w-5" />
                 </button>
 
-                <div className="absolute bottom-3.5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full glass-pill px-3 py-1.5">
+                <div className="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full glass-pill px-2.5 py-1">
                   {product.fotos.map((_, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => setActiveIndex(idx)}
                       aria-label={`Ver foto ${idx + 1}`}
-                      className={`h-1 rounded-full transition-all cursor-pointer ${
-                        idx === activeIndex
-                          ? "w-6 bg-[#dc2626]"
-                          : "w-2 bg-white/40"
-                      }`}
-                    />
+                      className="flex h-6 items-center px-1 cursor-pointer"
+                    >
+                      <span
+                        className={`block h-1 rounded-full transition-all ${
+                          idx === activeIndex
+                            ? "w-6 bg-[#ef4444]"
+                            : "w-2 bg-white/40"
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </>
@@ -153,7 +185,7 @@ export default function ProductDetailPage({
           </div>
 
           {totalPhotos > 1 && (
-            <div className="mt-3.5 flex gap-2.5 overflow-x-auto no-scrollbar">
+            <div className="mt-3.5 hidden lg:flex gap-2.5 overflow-x-auto no-scrollbar">
               {product.fotos.map((src, idx) => (
                 <button
                   key={src}
@@ -180,15 +212,15 @@ export default function ProductDetailPage({
         </div>
 
         {/* Right: Editorial Details */}
-        <div className="mt-6 lg:col-span-6 lg:mt-0 space-y-6">
-          <div className="space-y-2 border-b border-white/10 pb-5">
+        <div className="mt-4 lg:col-span-6 lg:mt-0 space-y-5 lg:space-y-6">
+          <div className="space-y-1.5 border-b border-white/10 pb-4 lg:pb-5">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#a8a29e]">
               {product.categoria} · Talla {product.talla} · {product.condicion}
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-normal leading-[1.04] text-[#f5f2ed] text-balance">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.06] text-[#f5f2ed] text-balance">
               {product.titulo}
             </h1>
-            <p className="tabular-nums text-2xl font-semibold text-[#f5f2ed] pt-1">
+            <p className="tabular-nums text-xl sm:text-2xl font-semibold text-[#f5f2ed] pt-0.5">
               {formatCLP(product.precioWeb)}
             </p>
           </div>
@@ -304,8 +336,8 @@ export default function ProductDetailPage({
               <strong className="font-medium text-[#e5e2dc]">
                 Envíos a todo Chile:
               </strong>{" "}
-              tarifa plana por zona, Starken por pagar o entrega en Santiago a
-              coordinar.
+              tarifa plana por zona, Starken por pagar o entrega presencial en
+              estación de Metro a coordinar ($0).
             </p>
           </div>
         </div>
@@ -330,11 +362,11 @@ export default function ProductDetailPage({
         </section>
       )}
 
-      {/* Floating Frosted Sticky Bottom Bar on Mobile */}
-      <div className="fixed inset-x-3 bottom-3 z-30 lg:hidden">
-        <div className="mx-auto max-w-xl glass-nav rounded-full px-4 py-2.5 flex items-center gap-3">
-          <div className="shrink-0 pl-1">
-            <p className="text-[9px] uppercase tracking-[0.16em] text-[#a8a29e]">
+      {/* Docked Frosted Sticky Bottom Bar on Mobile (zero bottom peek) */}
+      <div className="fixed inset-x-0 bottom-0 z-30 lg:hidden">
+        <div className="glass-nav rounded-t-2xl border-x-0 border-b-0 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center gap-3">
+          <div className="shrink-0 pl-0.5">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-[#a8a29e]">
               Talla {product.talla}
             </p>
             <p className="tabular-nums text-sm font-semibold text-[#f5f2ed]">
@@ -345,7 +377,7 @@ export default function ProductDetailPage({
             <button
               type="button"
               disabled
-              className="flex-1 rounded-full border border-white/10 bg-white/[0.04] py-3 text-[10px] uppercase tracking-[0.16em] text-[#8a8580]"
+              className="flex-1 min-h-[44px] rounded-full border border-white/10 bg-white/[0.04] py-3 text-[10px] uppercase tracking-[0.16em] text-[#a8a29e]"
             >
               Vendida
             </button>
@@ -353,16 +385,16 @@ export default function ProductDetailPage({
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#b91c1c] bg-red-950/60 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5f2ed] cursor-pointer"
+              className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#b91c1c] bg-red-950/60 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5f2ed] cursor-pointer"
             >
-              <Check aria-hidden="true" className="h-3.5 w-3.5 text-[#ef4444]" />
+              <Check aria-hidden="true" className="h-3.5 w-3.5 text-[#f87171]" />
               En tu bolsa
             </button>
           ) : (
             <button
               type="button"
               onClick={() => addToCart(product.id)}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#b91c1c] py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white active:bg-[#dc2626] cursor-pointer"
+              className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#b91c1c] py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white active:bg-[#dc2626] cursor-pointer"
             >
               <ShoppingBag aria-hidden="true" className="h-3.5 w-3.5" />
               Agregar a la bolsa
@@ -370,6 +402,69 @@ export default function ProductDetailPage({
           )}
         </div>
       </div>
+
+      {/* Full-screen Zoom Lightbox Modal */}
+      {zoomOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Vista ampliada de ${product.titulo}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl p-4"
+          onClick={() => setZoomOpen(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setZoomOpen(false)}
+            aria-label="Cerrar zoom"
+            className="fixed right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#f5f2ed] hover:border-white/40 hover:bg-black/80 transition-colors cursor-pointer"
+          >
+            <X aria-hidden="true" className="h-5 w-5" />
+          </button>
+
+          {totalPhotos > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prevPhoto();
+                }}
+                aria-label="Foto anterior en zoom"
+                className="fixed left-3 sm:left-6 top-1/2 z-50 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#f5f2ed] hover:bg-black/80 cursor-pointer"
+              >
+                <ChevronLeft aria-hidden="true" className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nextPhoto();
+                }}
+                aria-label="Foto siguiente en zoom"
+                className="fixed right-3 sm:right-6 top-1/2 z-50 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full glass-pill text-[#f5f2ed] hover:bg-black/80 cursor-pointer"
+              >
+                <ChevronRight aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </>
+          )}
+
+          <div
+            className="relative flex flex-col items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={product.fotos[activeIndex]}
+              alt={`${product.titulo} — vista ampliada ${activeIndex + 1}`}
+              className="max-h-[82svh] max-w-[92vw] rounded-2xl border border-white/12 object-contain shadow-2xl"
+            />
+            {totalPhotos > 1 && (
+              <p className="rounded-full glass-pill px-3.5 py-1 tabular-nums text-[11px] text-[#e5e2dc]">
+                {activeIndex + 1} / {totalPhotos}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

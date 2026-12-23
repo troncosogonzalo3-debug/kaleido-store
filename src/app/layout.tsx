@@ -127,11 +127,11 @@ export default function RootLayout({
                   </div>
                 </div>
 
-                <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-[11px] text-[#8a8580] sm:flex-row">
+                <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-[11px] text-[#a8a29e] sm:flex-row">
                   <p>
                     <Link
                       href="/admin"
-                      className="hover:text-[#d6d3ce] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
+                      className="hover:text-[#f5f2ed] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
                     >
                       © 2026 KALEIDO
                     </Link>{" "}
@@ -139,7 +139,7 @@ export default function RootLayout({
                   </p>
                   <p
                     translate="no"
-                    className="tracking-widest uppercase text-[10px] text-[#8a8580]"
+                    className="tracking-widest uppercase text-[10px] text-[#a8a29e]"
                   >
                     @k_leidoo
                   </p>

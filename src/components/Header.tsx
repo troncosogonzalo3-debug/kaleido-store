@@ -20,15 +20,15 @@ export function Header() {
   return (
     <header className="sticky top-2.5 sm:top-3 z-40 px-3 sm:px-6 pointer-events-none">
       <div className="relative mx-auto max-w-6xl pointer-events-auto">
-        <div className="glass-nav rounded-full px-3.5 sm:px-5 h-13 sm:h-14 flex items-center justify-between md:grid md:grid-cols-3">
-          {/* Left: Mobile menu toggle / Desktop Nav */}
-          <div className="flex items-center">
+        <div className="glass-nav rounded-full px-3 sm:px-5 h-14 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4">
+          {/* Left: Mobile/Tablet menu toggle / Desktop Nav */}
+          <div className="flex items-center min-w-0">
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={menuOpen}
-              className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full text-[#d6d3ce] hover:bg-white/10 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-[#d6d3ce] hover:bg-white/10 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
             >
               {menuOpen ? (
                 <X aria-hidden="true" className="h-4 w-4" />
@@ -39,13 +39,13 @@ export function Header() {
 
             <nav
               aria-label="Navegación principal"
-              className="hidden md:flex items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#b8b3ac]"
+              className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[10.5px] xl:text-[11px] font-medium uppercase tracking-[0.12em] xl:tracking-[0.16em] text-[#b8b3ac]"
             >
               {NAV_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
+                  className="whitespace-nowrap py-1 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
                 >
                   {item.label}
                 </Link>
@@ -54,11 +54,11 @@ export function Header() {
           </div>
 
           {/* Center: Sculpted Cinzel Brand */}
-          <div className="flex justify-center">
+          <div className="flex justify-center shrink-0">
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
-              className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
+              className="group inline-flex min-h-[40px] items-center gap-2.5 px-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"
             >
               <img
                 src="/logo-kaleido.jpg"
@@ -82,7 +82,7 @@ export function Header() {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Abrir bolsa de compras (${count} prendas)`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 sm:px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#f5f2ed] hover:border-red-600/70 hover:bg-red-950/40 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 sm:px-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#f5f2ed] hover:border-red-600/70 hover:bg-red-950/40 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
             >
               <ShoppingBag
                 aria-hidden="true"
@@ -104,11 +104,11 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile Frosted Dropdown Menu (overlays content cleanly) */}
+        {/* Mobile/Tablet Frosted Dropdown Menu (overlays content cleanly) */}
         {menuOpen && (
           <nav
             aria-label="Menú móvil"
-            className="md:hidden absolute inset-x-0 top-full mt-2 rounded-3xl border border-white/15 bg-[#0c0a0d]/95 backdrop-blur-2xl p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+            className="lg:hidden absolute inset-x-0 top-full mt-2 rounded-3xl border border-white/15 bg-[#0c0a0d]/95 backdrop-blur-2xl p-4 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
           >
             <ul className="space-y-1">
               {NAV_LINKS.map((item) => (
@@ -116,7 +116,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-2xl px-4 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#e5e2dc] hover:bg-white/[0.07] hover:text-white transition-colors"
+                    className="flex min-h-[44px] items-center rounded-2xl px-4 text-xs font-medium uppercase tracking-[0.18em] text-[#e5e2dc] hover:bg-white/[0.07] hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -128,7 +128,7 @@ export function Header() {
                   target="_blank"
                   rel="noreferrer"
                   translate="no"
-                  className="block rounded-2xl px-4 py-2 text-xs text-[#f87171] hover:bg-white/[0.05]"
+                  className="flex min-h-[44px] items-center rounded-2xl px-4 text-xs text-[#f87171] hover:bg-white/[0.05]"
                 >
                   Instagram @k_leidoo ↗
                 </a>

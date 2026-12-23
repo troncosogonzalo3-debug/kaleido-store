@@ -102,7 +102,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="flex items-baseline justify-between gap-2">
           <span
             className={`tabular-nums text-xs sm:text-[13px] font-semibold ${
-              isSold ? "text-[#8f8a85] line-through" : "text-[#e5e2dc]"
+              isSold ? "text-[#a8a29e] line-through" : "text-[#e5e2dc]"
             }`}
           >
             {formatCLP(product.precioWeb)}
@@ -117,7 +117,7 @@ export function ProductCard({ product }: { product: Product }) {
           <button
             type="button"
             onClick={handleQuickAction}
-            className={`sm:hidden mt-1.5 w-full rounded-full py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer ${
+            className={`sm:hidden mt-1.5 min-h-[40px] w-full rounded-full py-2 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer ${
               inCart
                 ? "border border-[#b91c1c] bg-red-950/50 text-white"
                 : "border border-white/15 bg-white/[0.04] text-[#e5e2dc] active:bg-[#b91c1c] active:border-[#b91c1c]"
@@ -126,7 +126,7 @@ export function ProductCard({ product }: { product: Product }) {
             {inCart ? "En tu bolsa" : "Agregar"}
           </button>
         ) : (
-          <p className="sm:hidden pt-1 text-[10px] uppercase tracking-[0.14em] text-[#8a8580]">
+          <p className="sm:hidden pt-1 text-[10px] uppercase tracking-[0.14em] text-[#a8a29e]">
             Agotada
           </p>
         )}

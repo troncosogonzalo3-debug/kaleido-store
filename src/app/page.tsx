@@ -98,7 +98,7 @@ export default function CatalogPage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#ef4444]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#f87171]">
                   Recién llegadas · Stock 1/1
                 </p>
                 <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-normal tracking-[-0.01em] text-[#f5f2ed]">
@@ -167,7 +167,7 @@ export default function CatalogPage() {
                             onClick={() =>
                               inCart ? setCartOpen(true) : addToCart(item.id)
                             }
-                            className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-full py-2.5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                            className={`flex-1 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full py-2.5 px-3 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
                               inCart
                                 ? "border border-[#b91c1c] bg-red-950/50 text-white"
                                 : "bg-[#b91c1c] text-white hover:bg-[#dc2626]"
@@ -189,7 +189,7 @@ export default function CatalogPage() {
                           <Link
                             href={`/producto/${item.id}`}
                             aria-label={`Ver detalles de ${item.titulo}`}
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-[#d6d3ce] hover:border-white/40 hover:text-white transition-colors"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-[#d6d3ce] hover:border-white/40 hover:text-white transition-colors"
                           >
                             <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                           </Link>
@@ -268,11 +268,11 @@ export default function CatalogPage() {
       </section>
 
       {/* 4 & 5. Scoped Catalog Section (Sticky filter unsticks cleanly before #envios) */}
-      <section id="catalogo" className="relative pt-8 pb-14 sm:pt-10 sm:pb-18">
+      <section id="catalogo" className="relative pt-6 pb-14 sm:pt-10 sm:pb-18">
         <div className="sticky top-[68px] sm:top-[76px] z-30 px-3 sm:px-6">
-          <div className="mx-auto max-w-6xl rounded-2xl border border-white/12 bg-[#0a090b]/88 backdrop-blur-2xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.88)] px-4 py-3.5 space-y-3">
+          <div className="mx-auto max-w-6xl rounded-2xl border border-white/12 bg-[#0a090b]/88 backdrop-blur-2xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.88)] px-3 py-2 sm:px-4 sm:py-3.5 space-y-2 sm:space-y-3">
             {/* Row 1: Translucent Stock Tabs (Disponibles | Archivo vendido) + Sort */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/[0.08] pb-2 sm:pb-2.5">
               <div
                 role="tablist"
                 aria-label="Estado de catálogo"
@@ -283,7 +283,7 @@ export default function CatalogPage() {
                   role="tab"
                   aria-selected={catalogTab === "disponibles"}
                   onClick={() => setCatalogTab("disponibles")}
-                  className={`rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-[38px] items-center rounded-full px-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors cursor-pointer ${
                     catalogTab === "disponibles"
                       ? "bg-[#b91c1c] text-white shadow-[0_4px_16px_-4px_rgba(220,38,38,0.65)]"
                       : "text-[#c7c2bc] hover:text-white"
@@ -296,7 +296,7 @@ export default function CatalogPage() {
                   role="tab"
                   aria-selected={catalogTab === "archivo"}
                   onClick={() => setCatalogTab("archivo")}
-                  className={`rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                  className={`inline-flex min-h-[38px] items-center rounded-full px-3.5 text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors cursor-pointer ${
                     catalogTab === "archivo"
                       ? "bg-white text-[#050505]"
                       : "text-[#c7c2bc] hover:text-white"
@@ -311,7 +311,7 @@ export default function CatalogPage() {
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as SortMode)}
                   aria-label="Ordenar prendas"
-                  className="rounded-full border border-white/15 bg-black/75 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#e5e2dc] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
+                  className="min-h-[38px] rounded-full border border-white/15 bg-black/75 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#e5e2dc] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
                 >
                   <option value="featured">Orden: Destacados</option>
                   <option value="price_asc">Precio: menor a mayor</option>
@@ -320,26 +320,32 @@ export default function CatalogPage() {
               </div>
             </div>
 
-            {/* Row 2: Categories + Sizes */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                {(["Todas", ...CATEGORIES] as const).map((cat) => {
-                  const active = selectedCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat)}
-                      className={`shrink-0 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
-                        active
-                          ? "bg-white text-[#050505]"
-                          : "text-[#c7c2bc] hover:bg-white/[0.08] hover:text-white"
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
+            {/* Row 2: Categories (with subtle mobile right scroll fade) + Sizes */}
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5">
+              <div className="relative min-w-0 sm:flex-1">
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pr-8 sm:pr-0">
+                  {(["Todas", ...CATEGORIES] as const).map((cat) => {
+                    const active = selectedCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setSelectedCategory(cat)}
+                        className={`inline-flex min-h-[38px] shrink-0 items-center rounded-full px-3.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                          active
+                            ? "bg-white text-[#050505]"
+                            : "text-[#c7c2bc] hover:bg-white/[0.08] hover:text-white"
+                        }`}
+                      >
+                        {cat}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-0 top-0 bottom-0 w-9 bg-gradient-to-l from-[#0a090b] via-[#0a090b]/80 to-transparent sm:hidden"
+                />
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5">
@@ -353,7 +359,7 @@ export default function CatalogPage() {
                       key={size}
                       type="button"
                       onClick={() => setSelectedSize(size)}
-                      className={`rounded-full border px-2.5 sm:px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                      className={`inline-flex min-h-[38px] min-w-[38px] items-center justify-center rounded-full border px-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                         active
                           ? "border-[#b91c1c] bg-[#b91c1c] text-white"
                           : "border-white/12 bg-white/[0.04] text-[#d6d3ce] hover:border-white/35 hover:text-white"
@@ -442,7 +448,7 @@ export default function CatalogPage() {
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="space-y-6 lg:col-span-7">
               <div className="space-y-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#ef4444]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f87171]">
                   Santiago, Chile · <span translate="no">@k_leidoo</span>
                 </p>
                 <h2 className="font-serif text-4xl sm:text-5xl font-normal leading-[1.04] text-[#f5f2ed] text-balance">

@@ -61,7 +61,7 @@ export function CartDrawer() {
             type="button"
             onClick={() => setCartOpen(false)}
             aria-label="Cerrar bolsa"
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#b5afa8] hover:border-white/30 hover:text-white cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-[#b5afa8] hover:border-white/30 hover:text-white cursor-pointer"
           >
             <X aria-hidden="true" className="h-4 w-4" />
           </button>
@@ -89,7 +89,7 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-6">
           {cartItems.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center py-12">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full glass-pill text-[#8a8580]">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full glass-pill text-[#a8a29e]">
                 <ShoppingBag aria-hidden="true" className="h-6 w-6" />
               </div>
               <p className="font-serif text-3xl text-[#f5f2ed]">
@@ -102,7 +102,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={() => setCartOpen(false)}
-                className="mt-6 rounded-full border border-white/25 px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f5f2ed] hover:border-white transition-colors cursor-pointer"
+                className="mt-6 min-h-[42px] rounded-full border border-white/25 px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f5f2ed] hover:border-white transition-colors cursor-pointer"
               >
                 Ver catálogo
               </button>
@@ -141,8 +141,8 @@ export function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => removeFromCart(item.id)}
-                            aria-label={`Quitar ${item.titulo}`}
-                            className="text-[#a8a29e] hover:text-[#ef4444] cursor-pointer"
+                            aria-label="Quitar prenda"
+                            className="flex h-10 w-10 -mr-2 -mt-1.5 shrink-0 items-center justify-center rounded-full text-[#a8a29e] hover:bg-white/[0.06] hover:text-[#f87171] transition-colors cursor-pointer"
                           >
                             <Trash2 aria-hidden="true" className="h-4 w-4" />
                           </button>
@@ -188,7 +188,7 @@ export function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => addToCart(sug.id)}
-                          className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/20 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#f5f2ed] hover:border-[#b91c1c] hover:bg-[#b91c1c] transition-colors cursor-pointer"
+                          className="shrink-0 inline-flex min-h-[40px] items-center gap-1 rounded-full border border-white/20 px-3.5 text-[10px] font-semibold uppercase tracking-wider text-[#f5f2ed] hover:border-[#b91c1c] hover:bg-[#b91c1c] transition-colors cursor-pointer"
                         >
                           <Plus aria-hidden="true" className="h-3 w-3" /> Sumar
                         </button>
