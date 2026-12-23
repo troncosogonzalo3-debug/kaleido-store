@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #050505;
+  --color-surface: #0b0b0c;
+  --color-hairline: rgba(255, 255, 255, 0.1);
+  --color-ink: #f5f2ed;
+  --color-muted: #a8a29e;
+  --color-crimson: #b91c1c;
+  --color-crimson-bright: #dc2626;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Cinzel", Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #050505;
+  color: #f5f2ed;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle film grain + ambient crimson top aura */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60% 42% at 50% 0%, rgba(153, 27, 27, 0.22) 0%, rgba(5, 5, 5, 0) 70%),
+    radial-gradient(35% 30% at 85% 22%, rgba(185, 28, 28, 0.12) 0%, rgba(5, 5, 5, 0) 70%);
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+select option {
+  background-color: #0b0b0c;
+  color: #f5f2ed;
+}
+
+[id="catalogo"],
+[id="categorias"],
+[id="disponibles"],
+[id="envios"] {
+  scroll-margin-top: 6rem;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Glassmorphic Surfaces */
+.glass-nav {
+  background: rgba(8, 8, 10, 0.84);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 42px -12px rgba(0, 0, 0, 0.85);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(16, 12, 14, 0.65) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-pill {
+  background: rgba(8, 8, 10, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Editorial Motion Keyframes */
+@keyframes kaleidoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes kaleidoAuraPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes kaleidoSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: kaleidoFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: kaleidoFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: kaleidoFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-aura {
+  animation: kaleidoAuraPulse 7s ease-in-out infinite;
+}
+
+.animate-drawer-in {
+  animation: kaleidoSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Signature Crimson Card Hover Halo */
+.card-crimson-hover {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.card-crimson-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px -18px rgba(185, 28, 28, 0.45);
+}
+
+/* Cinematic motion-blur lookbook layer (never killed by Windows gaming UI tweaks) */
+.motion-photo-layer {
+  will-change: opacity, transform, filter;
+  transition-property: opacity, transform, filter;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-aura {
+    animation: none;
+  }
+}
