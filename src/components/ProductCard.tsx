@@ -37,8 +37,8 @@ export function ProductCard({ product }: { product: Product }) {
         href={`/producto/${product.id}`}
         className={`relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-black block border transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] ${
           isSold
-            ? "border-white/[0.08]"
-            : "border-white/[0.12] group-hover:border-red-700/60"
+            ? "border-white/[0.05]"
+            : "border-white/[0.07] group-hover:border-red-700/55"
         }`}
       >
         <MotionPhotoStack
@@ -89,7 +89,7 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
 
       {/* Clean Bottom Hierarchy */}
-      <div className="pt-3 px-0.5 space-y-1.5 min-w-0">
+      <div className="pt-3.5 px-0.5 space-y-1.5 min-w-0">
         <Link
           href={`/producto/${product.id}`}
           className="block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626]"

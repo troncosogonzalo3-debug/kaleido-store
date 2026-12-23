@@ -18,19 +18,20 @@ import { MotionPhotoStack } from "@/components/MotionPhotoStack";
 const CATEGORY_VISUALS: Record<ProductCategory, string> = {
   Vestidos: "/products/vestido-pinstripe-portaligas-1.webp",
   Blusas: "/products/blusa-victoriana-1.webp",
-  Faldas: "/products/falda-burdeo-vuelos-1.webp",
+  Faldas: "/products/falda-goth-1.webp",
   Tops: "/products/top-hilo-1.webp",
   Abrigos: "/products/poleron-terciopelo-1.webp",
 };
 
 type SortMode = "featured" | "price_asc" | "price_desc";
+type CatalogTab = "disponibles" | "archivo";
 
 export default function CatalogPage() {
   const { products, addToCart, isInCart, setCartOpen } = useStore();
   const [selectedSize, setSelectedSize] = useState<ProductSize | "Todas">("Todas");
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | "Todas">("Todas");
   const [sortMode, setSortMode] = useState<SortMode>("featured");
-  const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [catalogTab, setCatalogTab] = useState<CatalogTab>("disponibles");
 
   const visibleProducts = useMemo(
     () => products.filter((p) => !p.oculta),
@@ -43,6 +44,7 @@ export default function CatalogPage() {
   );
 
   const availableCount = availableProducts.length;
+  const soldCount = visibleProducts.length - availableCount;
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -54,7 +56,8 @@ export default function CatalogPage() {
 
   const filteredProducts = useMemo(() => {
     const list = visibleProducts.filter((p) => {
-      if (onlyAvailable && p.estado !== "disponible") return false;
+      if (catalogTab === "disponibles" && p.estado !== "disponible") return false;
+      if (catalogTab === "archivo" && p.estado === "disponible") return false;
       if (selectedSize !== "Todas" && p.talla !== selectedSize) return false;
       if (selectedCategory !== "Todas" && p.categoria !== selectedCategory) return false;
       return true;
@@ -71,10 +74,12 @@ export default function CatalogPage() {
       const bAvail = b.estado === "disponible" ? 0 : 1;
       return aAvail - bAvail;
     });
-  }, [visibleProducts, selectedSize, selectedCategory, sortMode, onlyAvailable]);
+  }, [visibleProducts, selectedSize, selectedCategory, sortMode, catalogTab]);
 
   const jumpToCategory = (cat: ProductCategory) => {
     setSelectedCategory(cat);
+    const hasAvailInCat = availableProducts.some((p) => p.categoria === cat);
+    setCatalogTab(hasAvailInCat ? "disponibles" : "archivo");
     const el = document.getElementById("catalogo");
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
@@ -88,34 +93,34 @@ export default function CatalogPage() {
       {availableProducts.length > 0 && (
         <section
           id="disponibles"
-          className="border-b border-white/[0.08] py-12 sm:py-16"
+          className="border-b border-white/[0.06] py-14 sm:py-20"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
+            <div className="mb-8 sm:mb-10 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ef4444]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#ef4444]">
                   Recién llegadas · Stock 1/1
                 </p>
-                <h2 className="mt-1 font-serif text-3xl sm:text-5xl font-normal text-[#f5f2ed]">
+                <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-normal tracking-[-0.01em] text-[#f5f2ed]">
                   Disponibles <span className="italic">ahora</span>
                 </h2>
               </div>
-              <p className="text-xs text-[#a8a29e]">
+              <p className="text-xs tracking-wide text-[#a8a29e]">
                 Lleva ambas y obtén 10% OFF automático en tu bolsa.
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2">
               {availableProducts.slice(0, 4).map((item) => {
                 const inCart = isInCart(item.id);
                 return (
                   <div
                     key={item.id}
-                    className="group glass-panel rounded-3xl p-3.5 sm:p-4 grid grid-cols-12 gap-4 items-center card-crimson-hover"
+                    className="group glass-panel rounded-3xl p-4 sm:p-5 grid grid-cols-12 gap-4 sm:gap-5 items-center card-crimson-hover"
                   >
                     <Link
                       href={`/producto/${item.id}`}
-                      className="col-span-5 aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-black block"
+                      className="col-span-5 aspect-[3/4] overflow-hidden rounded-2xl border border-white/[0.06] bg-black block shadow-[0_14px_34px_-14px_rgba(0,0,0,0.9)]"
                     >
                       <MotionPhotoStack
                         fotos={item.fotos}
@@ -202,11 +207,11 @@ export default function CatalogPage() {
       {/* 3. Soft-Rounded Visual Category Strip */}
       <section
         id="categorias"
-        className="border-b border-white/[0.08] py-10 sm:py-14"
+        className="border-b border-white/[0.06] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-6 flex items-baseline justify-between">
-            <h2 className="font-serif text-3xl sm:text-4xl font-normal text-[#f5f2ed]">
+          <div className="mb-7 flex items-baseline justify-between">
+            <h2 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.01em] text-[#f5f2ed]">
               Explorar por <span className="italic">categoría</span>
             </h2>
             <button
@@ -214,15 +219,17 @@ export default function CatalogPage() {
               onClick={() => {
                 setSelectedCategory("Todas");
                 setSelectedSize("Todas");
-                setOnlyAvailable(false);
+                setCatalogTab("archivo");
+                const el = document.getElementById("catalogo");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#a8a29e] hover:text-white transition-colors cursor-pointer"
+              className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#a8a29e] hover:text-white transition-colors cursor-pointer"
             >
-              Ver todo
+              Ver archivo completo
             </button>
           </div>
 
-          <div className="flex gap-3.5 overflow-x-auto no-scrollbar pb-1 sm:grid sm:grid-cols-5 sm:gap-4">
+          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-1 sm:grid sm:grid-cols-5 sm:gap-5">
             {CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -233,7 +240,7 @@ export default function CatalogPage() {
                   className={`group relative aspect-[3/4] w-32 shrink-0 sm:w-auto overflow-hidden rounded-2xl bg-black text-left transition-colors cursor-pointer border ${
                     active
                       ? "border-[#dc2626]"
-                      : "border-white/12 hover:border-white/35"
+                      : "border-white/[0.06] hover:border-white/25"
                   }`}
                 >
                   <img
@@ -261,10 +268,60 @@ export default function CatalogPage() {
       </section>
 
       {/* 4 & 5. Scoped Catalog Section (Sticky filter unsticks cleanly before #envios) */}
-      <section id="catalogo" className="relative pt-5 pb-10 sm:pb-12">
+      <section id="catalogo" className="relative pt-8 pb-14 sm:pt-10 sm:pb-18">
         <div className="sticky top-[68px] sm:top-[76px] z-30 px-3 sm:px-6">
-          <div className="mx-auto max-w-6xl rounded-2xl border border-white/12 bg-[#0a090b]/90 backdrop-blur-2xl shadow-[0_12px_36px_-12px_rgba(0,0,0,0.85)] px-4 py-3 space-y-2.5">
-            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-2">
+          <div className="mx-auto max-w-6xl rounded-2xl border border-white/12 bg-[#0a090b]/88 backdrop-blur-2xl shadow-[0_14px_40px_-14px_rgba(0,0,0,0.88)] px-4 py-3.5 space-y-3">
+            {/* Row 1: Translucent Stock Tabs (Disponibles | Archivo vendido) + Sort */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-2.5">
+              <div
+                role="tablist"
+                aria-label="Estado de catálogo"
+                className="inline-flex items-center rounded-full glass-pill p-0.5"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={catalogTab === "disponibles"}
+                  onClick={() => setCatalogTab("disponibles")}
+                  className={`rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                    catalogTab === "disponibles"
+                      ? "bg-[#b91c1c] text-white shadow-[0_4px_16px_-4px_rgba(220,38,38,0.65)]"
+                      : "text-[#c7c2bc] hover:text-white"
+                  }`}
+                >
+                  Disponibles ({availableCount})
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={catalogTab === "archivo"}
+                  onClick={() => setCatalogTab("archivo")}
+                  className={`rounded-full px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                    catalogTab === "archivo"
+                      ? "bg-white text-[#050505]"
+                      : "text-[#c7c2bc] hover:text-white"
+                  }`}
+                >
+                  Archivo vendido ({soldCount})
+                </button>
+              </div>
+
+              <div className="hidden sm:flex items-center shrink-0">
+                <select
+                  value={sortMode}
+                  onChange={(e) => setSortMode(e.target.value as SortMode)}
+                  aria-label="Ordenar prendas"
+                  className="rounded-full border border-white/15 bg-black/75 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#e5e2dc] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
+                >
+                  <option value="featured">Orden: Destacados</option>
+                  <option value="price_asc">Precio: menor a mayor</option>
+                  <option value="price_desc">Precio: mayor a menor</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Row 2: Categories + Sizes */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                 {(["Todas", ...CATEGORIES] as const).map((cat) => {
                   const active = selectedCategory === cat;
@@ -285,23 +342,8 @@ export default function CatalogPage() {
                 })}
               </div>
 
-              <div className="hidden sm:flex items-center shrink-0">
-                <select
-                  value={sortMode}
-                  onChange={(e) => setSortMode(e.target.value as SortMode)}
-                  aria-label="Ordenar prendas"
-                  className="rounded-full border border-white/15 bg-black/75 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#e5e2dc] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#dc2626] cursor-pointer"
-                >
-                  <option value="featured">Orden: Disponibles primero</option>
-                  <option value="price_asc">Precio: menor a mayor</option>
-                  <option value="price_desc">Precio: mayor a menor</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#a8a29e]">
+                <span className="mr-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#a8a29e]">
                   Talla
                 </span>
                 {(["Todas", ...SIZES] as const).map((size) => {
@@ -322,34 +364,30 @@ export default function CatalogPage() {
                   );
                 })}
               </div>
-
-              <button
-                type="button"
-                onClick={() => setOnlyAvailable((prev) => !prev)}
-                aria-pressed={onlyAvailable}
-                className={`rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer ${
-                  onlyAvailable
-                    ? "border-[#dc2626] bg-red-950/70 text-white"
-                    : "border-white/15 bg-white/[0.05] text-[#e5e2dc] hover:border-white/35"
-                }`}
-              >
-                Disponibles ({availableCount})
-              </button>
             </div>
           </div>
         </div>
 
-        <div className="mx-auto max-w-6xl px-4 pt-7 sm:px-6 sm:pt-9">
-        <div className="mb-6 flex items-baseline justify-between text-[11px] text-[#a8a29e]">
-          <span className="tabular-nums uppercase tracking-[0.16em] text-[10px]">
+        <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-10">
+        <div className="mb-7 flex items-baseline justify-between text-[11px] text-[#a8a29e]">
+          <span className="tabular-nums uppercase tracking-[0.18em] text-[10px]">
+            {catalogTab === "disponibles" ? "Disponibles ahora" : "Archivo vendido"} ·{" "}
             {filteredProducts.length}{" "}
             {filteredProducts.length === 1 ? "prenda" : "prendas"}
             {selectedSize !== "Todas" && ` · Talla ${selectedSize}`}
             {selectedCategory !== "Todas" && ` · ${selectedCategory}`}
           </span>
-          <span className="tabular-nums uppercase tracking-[0.16em] text-[10px] text-[#e5e2dc]">
-            {availableCount} disponibles
-          </span>
+          <button
+            type="button"
+            onClick={() =>
+              setCatalogTab(catalogTab === "disponibles" ? "archivo" : "disponibles")
+            }
+            className="tabular-nums uppercase tracking-[0.18em] text-[10px] text-[#e5e2dc] hover:text-white transition-colors cursor-pointer"
+          >
+            {catalogTab === "disponibles"
+              ? `Ver archivo (${soldCount})`
+              : `Volver a disponibles (${availableCount})`}
+          </button>
         </div>
 
         {filteredProducts.length === 0 ? (
@@ -358,22 +396,35 @@ export default function CatalogPage() {
               No hay prendas con ese filtro
             </p>
             <p className="mt-1.5 text-xs text-[#a8a29e]">
-              Prueba otra talla o desactiva el filtro para ver el archivo completo.
+              {catalogTab === "disponibles"
+                ? "Esta categoría o talla está agotada por ahora. Puedes explorar las piezas ya vendidas en el archivo."
+                : "Prueba otra talla o categoría para ver más piezas del archivo."}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedSize("Todas");
-                setSelectedCategory("Todas");
-                setOnlyAvailable(false);
-              }}
-              className="mt-6 rounded-full bg-[#f5f2ed] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#050505] hover:bg-[#b91c1c] hover:text-white transition-colors cursor-pointer"
-            >
-              Ver todo el catálogo
-            </button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              {catalogTab === "disponibles" && (
+                <button
+                  type="button"
+                  onClick={() => setCatalogTab("archivo")}
+                  className="rounded-full bg-[#b91c1c] px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#dc2626] transition-colors cursor-pointer"
+                >
+                  Ver en Archivo vendido
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedSize("Todas");
+                  setSelectedCategory("Todas");
+                  setCatalogTab("disponibles");
+                }}
+                className="rounded-full glass-pill px-6 py-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#f5f2ed] hover:border-white/40 transition-colors cursor-pointer"
+              >
+                Ver disponibles
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-11 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-7 sm:gap-y-12 lg:grid-cols-4">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
